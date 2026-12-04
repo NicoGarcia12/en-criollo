@@ -4,10 +4,15 @@ name: CI
 # Corre lint/build/test si esos scripts existen en package.json; no falla si faltan
 # (npm run ... --if-present). No bloquea el merge por sí solo: eso depende de si
 # el repo tiene branch protection configurada en GitHub.
+#
+# Cut Release ejecuta este workflow sobre release/<semver> (marcador de abajo): el PR de
+# release se abre con GITHUB_TOKEN y eso no dispara pull_request ni push.
+# cut-release: dispatch
 on:
   pull_request:
   push:
     branches: [main, master, develop]
+  workflow_dispatch: {}
 
 jobs:
   build:
